@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
+/* Palette taken from the original Wix theme */
+@theme {
+  --color-cream: #fffdf6;
+  --color-olive: #46572a;
+  --color-olive-deep: #2f3b1c;
+  --color-moss: #6c7856;
+  --color-sage: #a3aa90;
+  --color-stone: #d1d4c3;
+  --color-pale: #e9ebca;
+  --color-lime: #e6ff81;
+  --color-gold: #db9421;
+
+  --font-display: var(--font-saira), "Eurostile", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-saira), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Height of the floating nav card row; the utility bar above it adds 2.5-2.75rem from md */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --card-h: 4.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  scrollbar-color: var(--color-sage) var(--color-cream);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+a,
+button {
+  touch-action: manipulation;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-olive);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Headings take the logo's weight */
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-weight: 600;
+  }
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-olive-deep);
+}
+
+/* Dark ring with a lime halo reads on cream, olive and photos alike */
+:focus-visible {
+  outline: 2px solid var(--color-olive-deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-lime);
+}
+
+a {
+  text-underline-offset: 0.25em;
+}
+
+/* The one authored moment: hero copy settles in */
+@keyframes hero-rise {
+  from {
+    transform: translateY(0.18em);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+@keyframes copy-settle {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+.hero-rise {
+  animation: hero-rise 1100ms var(--ease-out-expo) both;
+}
+.hero-copy {
+  animation: copy-settle 900ms var(--ease-out-expo) 150ms both;
+}
+
+/* Photos settle into place as they enter (see components/Reveal.tsx) */
+.js .reveal-media img {
+  transform: scale(1.06);
+  transition: transform 1600ms var(--ease-out-expo);
+}
+.js .reveal-media[data-shown="true"] img {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-rise,
+  .hero-copy {
+    animation: none;
+  }
+  .js .reveal-media img {
+    transform: none;
+    transition: none;
+  }
 }
