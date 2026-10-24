@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { packSaving, type Plan } from "@/lib/plans";
 import { formatRp, whatsappLink } from "@/lib/site";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
@@ -6,6 +7,23 @@ export default function PlanCard({ plan, as: Title = "h3" }: { plan: Plan; as?: 
   const perSession = Math.round(plan.price / plan.sessions);
   const saving = packSaving(plan);
   const featured = plan.featured;
+
+  const badges = (onPhoto: boolean) => (
+    <>
+      {featured && <span className="rounded-full bg-lime px-3 py-1 text-xs font-semibold text-olive-deep">Intro pack</span>}
+      {saving > 0 && (
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-300 ${
+            featured
+              ? `text-cream ring-1 ring-cream/25 ${onPhoto ? "bg-olive-deep/45 backdrop-blur-sm" : "bg-cream/10"}`
+              : "bg-pale text-olive-deep group-hover/card:bg-lime"
+          }`}
+        >
+          Save {saving}%
+        </span>
+      )}
+    </>
+  );
 
   return (
     // Five subgrid rows (badges, name, caption, divider, price) line up across every card in a grid row
@@ -16,20 +34,28 @@ export default function PlanCard({ plan, as: Title = "h3" }: { plan: Plan; as?: 
           : "bg-white/70 text-olive ring-1 ring-olive/10 shadow-[0_24px_48px_-32px_rgba(47,59,28,0.35)] hover:bg-white hover:shadow-[0_36px_64px_-28px_rgba(47,59,28,0.45)] hover:ring-olive/25"
       }`}
     >
-      <div className={`flex flex-wrap items-start gap-2 ${featured || saving > 0 ? "pb-5" : ""}`}>
-        {featured && <span className="rounded-full bg-lime px-3 py-1 text-xs font-semibold text-olive-deep">Intro pack</span>}
-        {saving > 0 && (
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-300 ${
-              featured ? "bg-cream/10 text-cream ring-1 ring-cream/25" : "bg-pale text-olive-deep group-hover/card:bg-lime"
-            }`}
-          >
-            Save {saving}%
-          </span>
-        )}
-      </div>
+      {plan.image ? (
+        // The photo takes the badge row's place, with the badges laid over it
+        <div className="relative -mx-5 -mt-5 mb-5 h-40 overflow-hidden rounded-t-3xl sm:-mx-6 sm:-mt-6 lg:h-44">
+          <Image
+            src={plan.image.src}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 18vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/card:scale-105 motion-reduce:transition-none"
+            style={{ objectPosition: plan.image.position }}
+          />
+          <div
+            className={`absolute inset-0 ${featured ? "bg-gradient-to-t from-olive via-olive/10 to-transparent" : "bg-gradient-to-t from-black/15 to-transparent"}`}
+            aria-hidden="true"
+          />
+          <div className="absolute left-4 top-4 flex flex-wrap gap-2 sm:left-5 sm:top-5">{badges(true)}</div>
+        </div>
+      ) : (
+        <div className={`flex flex-wrap items-start gap-2 ${featured || saving > 0 ? "pb-5" : ""}`}>{badges(false)}</div>
+      )}
 
-      <Title className="self-end font-display text-2xl leading-tight lg:text-[1.75rem]">{plan.name}</Title>
+      <Title className="self-end font-display text-2xl leading-tight lg:text-[1.375rem] xl:text-[1.75rem]">{plan.name}</Title>
       <p className={`mt-1 text-sm ${featured ? "text-cream/75" : "text-moss"}`}>
         {plan.sessions === 1 ? "1 session" : `${plan.sessions} sessions`}
         {plan.includes ? `, ${plan.includes}` : ""}

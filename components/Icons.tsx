@@ -72,29 +72,46 @@ export function SocialIcon({ name, className = "size-5" }: P & { name: string })
 }
 
 /* Three marks echoing the original "Our Story" ornaments: strength, flexibility, mindfulness */
-export function LeafMark({ className = "size-9" }: P) {
+export function LeafLine({ className = "size-7" }: P) {
   return (
-    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M8 31c0-12 7-21 20-23-1 13-8 21-20 23Z" />
-      <path d="M21 33c1-7 5-12 12-14-1 8-5 12-12 14Z" opacity=".7" />
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M9 31C8 18 16 9 32 8c0 15-8 24-23 23Z" />
+      <path d="M9 31 24 16" />
     </svg>
   );
 }
 
-export function FlowerMark({ className = "size-9" }: P) {
+export function WavesLine({ className = "size-7" }: P) {
   return (
-    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true" className={className}>
-      {[0, 60, 120, 180, 240, 300].map((r) => (
-        <ellipse key={r} cx="20" cy="11" rx="3.6" ry="8" transform={`rotate(${r} 20 20)`} />
-      ))}
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={className}>
+      <path d="M6 14c4-4 8-4 12 0s8 4 12 0 4-2 4-2M6 21c4-4 8-4 12 0s8 4 12 0 4-2 4-2M6 28c4-4 8-4 12 0s8 4 12 0 4-2 4-2" />
     </svg>
   );
 }
 
-export function StarMark({ className = "size-9" }: P) {
+export function SunLine({ className = "size-7" }: P) {
   return (
-    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true" className={className}>
-      <path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7 8.7 31.3" />
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={className}>
+      <circle cx="20" cy="20" r="6.5" />
+      <path d="M20 5v4M20 31v4M5 20h4M31 20h4M9.4 9.4l2.8 2.8M27.8 27.8l2.8 2.8M30.6 9.4l-2.8 2.8M12.2 27.8l-2.8 2.8" />
+    </svg>
+  );
+}
+
+export function UsersIcon({ className = "size-5" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.7.6 2.7 2.2 3 4.7" />
+    </svg>
+  );
+}
+
+export function UserIcon({ className = "size-5" }: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <circle cx="12" cy="7.5" r="3.8" />
+      <path d="M4.5 20c.7-4 3.7-6.4 7.5-6.4s6.8 2.4 7.5 6.4Z" />
     </svg>
   );
 }

@@ -56,16 +56,16 @@ export function Testimonial() {
 }
 
 /** Instructor panel for Our Story. Renders nothing until lib/trust.ts has one. */
-export function InstructorCard() {
+export function InstructorCard({ tone = "light" }: { tone?: "light" | "dark" }) {
   if (!instructor.name || !instructor.photo) return null;
   return (
-    <div className="mt-6 flex items-center gap-4">
+    <div className="flex items-center gap-4">
       <div className="relative size-16 shrink-0 overflow-hidden rounded-full ring-2 ring-gold">
         <Image src={instructor.photo} alt={instructor.name} fill sizes="64px" className="object-cover" />
       </div>
       <div>
-        <p className="font-display text-2xl leading-tight">{instructor.name}</p>
-        {instructor.role && <p className="text-sm text-cream/80">{instructor.role}</p>}
+        <p className={`font-display text-2xl leading-tight ${tone === "dark" ? "text-olive-deep" : ""}`}>{instructor.name}</p>
+        {instructor.role && <p className={`text-sm ${tone === "dark" ? "text-moss" : "text-cream/80"}`}>{instructor.role}</p>}
       </div>
     </div>
   );

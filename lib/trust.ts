@@ -13,6 +13,9 @@ export const testimonial: { quote: string; name: string } = {
   name: "",
 };
 
+// TODO(studio): real figures only, e.g. { value: "500+", label: "Happy clients" }. Hidden while empty.
+export const stats: { value: string; label: string }[] = [];
+
 // TODO(studio): add the instructor's name, a short role line, and put the photo in public/images/. Hidden while empty.
 export const instructor: { name: string; role: string; photo: string } = {
   name: "",

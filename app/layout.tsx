@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Saira } from "next/font/google";
+import { Mrs_Saint_Delafield, Saira } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -7,6 +7,8 @@ import "./globals.css";
 
 // Squared, Eurostile-style sans that echoes the logo lettering
 const saira = Saira({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-saira", display: "swap" });
+// Handwritten accent for the "Pilates for a better you" signature only
+const script = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: "--font-delafield", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.369pilatesbali.com"),
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${saira.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${saira.variable} ${script.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

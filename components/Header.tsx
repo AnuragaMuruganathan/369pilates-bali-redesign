@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import NavLink from "./NavLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, site, whatsappLink } from "@/lib/site";
@@ -32,72 +32,99 @@ export default function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
+  // Everything lives on the home page, so the active link follows the section in view
+  const [section, setSection] = useState<string | null>(null);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const ids = nav.map((item) => item.href.split("#")[1]).filter(Boolean);
+    const onScroll = () => {
+      let current: string | null = null;
+      let best = -Infinity;
+      for (const id of ids) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= innerHeight * 0.4 && top > best) {
+          best = top;
+          current = id;
+        }
+      }
+      setSection(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  const isActive = (href: string) => {
+    if (pathname !== "/") return false;
+    const hash = href.split("#")[1];
+    return hash ? section === hash : section === null;
+  };
 
   return (
     <>
-      {/* The nav card floats over the first section: the negative margin pulls the page up beneath it */}
-      <header className="relative z-40 -mb-[var(--card-h)]">
-        <div className="hidden bg-olive text-cream md:block">
-          {/* Padding = the nav card's outer gap + its inner padding, so both bars share edges */}
-          <div className="flex h-10 items-center gap-6 pl-12 pr-9 text-sm lg:h-11 lg:gap-10 lg:pl-20 lg:pr-11 lg:text-[15px]">
-            <p className="flex items-center gap-2">
-              <PinIcon className="size-4 shrink-0" />
-              Ungasan, Bali, Indonesia
-            </p>
-            <span className="hidden h-4 w-px bg-cream/25 lg:block" aria-hidden="true" />
-            <ul className="hidden items-center gap-3 lg:flex" aria-label="Our focus">
-              {values.map((v, i) => (
-                <li key={v} className="flex items-center gap-3">
-                  {i > 0 && <span className="size-1 rounded-full bg-cream/60" aria-hidden="true" />}
-                  {v}
-                </li>
-              ))}
-            </ul>
+      <div className="hidden bg-olive text-cream md:block">
+        {/* Padding = the nav card's outer gap + its inner padding, so both bars share edges */}
+        <div className="flex h-10 items-center gap-6 pl-12 pr-9 text-sm lg:h-11 lg:gap-10 lg:pl-20 lg:pr-11 lg:text-[15px]">
+          <p className="flex items-center gap-2">
+            <PinIcon className="size-4 shrink-0" />
+            Ungasan, Bali, Indonesia
+          </p>
+          <span className="hidden h-4 w-px bg-cream/25 lg:block" aria-hidden="true" />
+          <ul className="hidden items-center gap-3 lg:flex" aria-label="Our focus">
+            {values.map((v, i) => (
+              <li key={v} className="flex items-center gap-3">
+                {i > 0 && <span className="size-1 rounded-full bg-cream/60" aria-hidden="true" />}
+                {v}
+              </li>
+            ))}
+          </ul>
 
-            <div className="ml-auto flex items-center gap-6">
-              {socials.length > 0 && (
-                <>
-                  <ul className="flex items-center gap-1">
-                    {socials.map((s) => (
-                      <li key={s.label}>
-                        <a
-                          href={s.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={s.label}
-                          className="grid size-9 place-items-center rounded-full transition-colors hover:text-lime"
-                        >
-                          <SocialIcon name={s.label} className="size-[18px]" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="h-4 w-px bg-cream/25" aria-hidden="true" />
-                </>
-              )}
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">
-                Call/WhatsApp: {site.phone}
-              </a>
-            </div>
+          <div className="ml-auto flex items-center gap-6">
+            {socials.length > 0 && (
+              <>
+                <ul className="flex items-center gap-1">
+                  {socials.map((s) => (
+                    <li key={s.label}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={s.label}
+                        className="grid size-9 place-items-center rounded-full transition-colors hover:text-lime"
+                      >
+                        <SocialIcon name={s.label} className="size-[18px]" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <span className="h-4 w-px bg-cream/25" aria-hidden="true" />
+              </>
+            )}
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">
+              Call/WhatsApp: {site.phone}
+            </a>
           </div>
         </div>
+      </div>
 
+      {/* Stays at the top of the page and scrolls away with it. The card floats over the first section:
+          the negative margin pulls the page up beneath it. */}
+      <header className="relative z-40 -mb-[var(--card-h)]">
         <div className="pointer-events-none px-3 pt-2 sm:px-6 md:pt-0">
           <div
             className="pointer-events-auto relative flex h-16 items-center justify-between gap-6 overflow-hidden rounded-2xl bg-cream/95 pl-4 pr-2 shadow-[0_8px_24px_-14px_rgba(47,59,28,0.25)] backdrop-blur-md md:h-[4.5rem] md:pl-6 md:pr-3 lg:pl-14 lg:pr-5"
           >
             <BranchMark className="pointer-events-none absolute -top-2 right-[16.5rem] hidden h-32 w-auto text-olive/[0.07] xl:block" />
 
-            <Link href="/" aria-label="369 Pilates Bali home" className="relative flex min-h-11 shrink-0 items-center" onClick={() => setOpen(false)}>
+            <NavLink href="/" aria-label="369 Pilates Bali home" className="relative flex min-h-11 shrink-0 items-center" onClick={() => setOpen(false)}>
               <Image src="/images/logo.png" alt="369 Pilates" width={1200} height={444} priority sizes="180px" className="h-10 w-auto lg:h-[3.25rem]" />
-            </Link>
+            </NavLink>
 
             <nav aria-label="Main" className="relative hidden items-center gap-7 lg:flex xl:gap-12">
               {nav.map((item) => {
                 const active = isActive(item.href);
                 return (
-                  <Link
+                  <NavLink
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
@@ -106,7 +133,7 @@ export default function Header() {
                     }`}
                   >
                     {item.label}
-                  </Link>
+                  </NavLink>
                 );
               })}
             </nav>
@@ -152,9 +179,9 @@ export default function Header() {
       >
         {/* Same offsets as the header card, so the logo and button don't jump when the menu opens */}
         <div className="mt-2 flex h-16 shrink-0 items-center justify-between border-b border-olive/15 pl-3 pr-1 sm:pl-4 sm:pr-2 md:mt-0 md:h-[4.5rem] md:pl-6 md:pr-3">
-          <Link href="/" aria-label="369 Pilates Bali home" className="flex min-h-11 items-center" onClick={() => setOpen(false)}>
+          <NavLink href="/" aria-label="369 Pilates Bali home" className="flex min-h-11 items-center" onClick={() => setOpen(false)}>
             <Image src="/images/logo.png" alt="369 Pilates" width={1200} height={444} sizes="140px" className="h-10 w-auto" />
-          </Link>
+          </NavLink>
           <button ref={closeRef} type="button" onClick={close} aria-label="Close menu" className="grid size-11 cursor-pointer place-items-center">
             <span className="relative block size-6">
               <span className="absolute left-0 top-1/2 h-px w-6 rotate-45 bg-olive" />
@@ -166,7 +193,7 @@ export default function Header() {
           {nav.map((item) => {
             const active = isActive(item.href);
             return (
-              <Link
+              <NavLink
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
@@ -175,7 +202,7 @@ export default function Header() {
               >
                 {item.label}
                 {active && <span className="size-2.5 rounded-full bg-lime ring-1 ring-olive/30" aria-hidden="true" />}
-              </Link>
+              </NavLink>
             );
           })}
         </nav>

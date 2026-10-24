@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import NavLink from "./NavLink";
 import type { ReactNode } from "react";
 import { nav, policies, site, whatsappLink } from "@/lib/site";
 import { PinIcon, SocialIcon, WhatsAppIcon } from "./Icons";
@@ -102,18 +102,18 @@ export default function Footer() {
           <nav aria-label="Footer" className="lg:border-l lg:border-olive/15 lg:px-8 xl:px-10">
             <ColumnTitle>Explore</ColumnTitle>
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} className={linkCls}>
+              <NavLink key={item.href} href={item.href} className={linkCls}>
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
           </nav>
 
           <div className="lg:border-l lg:border-olive/15 lg:px-8 xl:px-10">
             <ColumnTitle>Support</ColumnTitle>
             {policies.map((item) => (
-              <Link key={item.href} href={item.href} className={linkCls}>
+              <NavLink key={item.href} href={item.href} className={linkCls}>
                 {item.label}
-              </Link>
+              </NavLink>
             ))}
           </div>
 

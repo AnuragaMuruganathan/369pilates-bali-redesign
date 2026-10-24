@@ -54,7 +54,7 @@ export default function Hero() {
             Book on WhatsApp
             <ArrowIcon className="ml-1 size-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
-          <Link href="/classes" className={`${pill} border border-cream/80 bg-black/25 text-cream backdrop-blur-sm hover:bg-cream hover:text-olive-deep`}>
+          <Link href="/#classes" className={`${pill} border border-cream/80 bg-black/25 text-cream backdrop-blur-sm hover:bg-cream hover:text-olive-deep`}>
             View Classes
             <ArrowIcon className="ml-1 size-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>

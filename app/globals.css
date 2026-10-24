@@ -14,6 +14,7 @@
 
   --font-display: var(--font-saira), "Eurostile", "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-saira), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-script: var(--font-delafield), cursive;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -21,11 +22,18 @@
 /* Height of the floating nav card row; the utility bar above it adds 2.5-2.75rem from md */
 :root {
   --card-h: 4.5rem;
+  /* Desktop footer height, so Contact can take exactly the rest of the screen. Its links wrap below ~1330px. */
+  --footer-h: 22.375rem;
+}
+
+@media (min-width: 1360px) {
+  :root {
+    --footer-h: 21rem;
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1rem;
   scrollbar-color: var(--color-sage) var(--color-cream);
   color-scheme: light;
 }
