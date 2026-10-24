@@ -26,7 +26,7 @@ export default function Contact() {
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" data-hide-float className="bg-olive px-4 py-10 text-cream sm:px-6 lg:px-10 lg:py-12">
+    <section id="contact" aria-labelledby="contact-title" data-hide-float className="bg-olive px-4 py-10 text-cream sm:px-6 lg:px-10 lg:py-8">
       <div className="mx-auto grid max-w-[1440px] items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col">
           <h2 id="contact-title" className="font-display text-4xl leading-none sm:text-5xl lg:text-[3.5rem]">
@@ -71,7 +71,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="relative min-h-[300px] overflow-hidden rounded-3xl bg-stone lg:min-h-[420px]">
+        <div className="relative min-h-[300px] overflow-hidden rounded-3xl bg-stone lg:h-[clamp(320px,calc(100svh-25rem),420px)] lg:min-h-0">
           {/* Shown until the map loads, or if it is blocked */}
           <a
             href={mapLink}

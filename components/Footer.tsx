@@ -62,7 +62,7 @@ export default function Footer() {
           <path d="M104 180c6 46-4 92-30 138" fill="none" stroke="currentColor" strokeWidth="3" />
         </svg>
 
-        <div className={`relative grid grid-cols-2 gap-x-6 gap-y-10 py-10 lg:grid-cols-[1.35fr_0.85fr_1fr_1.45fr] lg:gap-0 lg:py-11 ${rowPad}`}>
+        <div className={`relative grid grid-cols-2 gap-x-6 gap-y-10 py-10 lg:grid-cols-[1.35fr_0.85fr_1fr_1.45fr] lg:gap-0 lg:py-[46px] ${rowPad}`}>
           <div className="col-span-2 lg:col-span-1 lg:pr-10">
             <Image src="/images/logo.png" alt="369 Pilates" width={1200} height={444} sizes="200px" className="h-14 w-auto" />
             <span className="mb-5 mt-3 block h-0.5 w-12 bg-sage" aria-hidden="true" />
